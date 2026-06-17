@@ -1,8 +1,33 @@
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { artisanHighlights, featuredArtisans } from '../data/artisanData'
+import { artisanHighlights } from '../data/artisanData'
+import { fetchArtisans } from '../api'
 
 export default function Home() {
   const navigate = useNavigate()
+  const [featuredArtisans, setFeaturedArtisans] = useState([])
+  const [loadingArtisans, setLoadingArtisans] = useState(true)
+
+  // Fetch featured artisans from backend
+  useEffect(() => {
+    const loadFeatured = async () => {
+      try {
+        const data = await fetchArtisans()
+        // Show up to 3 top-rated artisans
+        const sorted = data
+          .sort((a, b) => (b.rating || 0) - (a.rating || 0))
+          .slice(0, 3)
+        setFeaturedArtisans(sorted)
+      } catch {
+        // Fallback: no featured artisans if backend is down
+        setFeaturedArtisans([])
+      } finally {
+        setLoadingArtisans(false)
+      }
+    }
+
+    loadFeatured()
+  }, [])
 
   return (
       <div className="bg-gradient-to-br from-[#869B7E]/10 via-[#7F2020]/5 to-[#869B7E]/20 text-[#7F2020]">
@@ -45,8 +70,8 @@ export default function Home() {
                   alt="Artisan au travail"
                   className="w-full h-64 object-cover rounded-2xl mb-6"
                 />
-                <h3 className="text-2xl font-bold text-amber-900 mb-2">Qualité garantie</h3>
-                <p className="text-amber-700">Tous nos artisans sont vérifiés et assurés pour votre tranquillité d'esprit.</p>
+                <h3 className="text-2xl font-bold text-[#7F2020] mb-2">Qualité garantie</h3>
+                <p className="text-[#869B7E]">Tous nos artisans sont vérifiés et assurés pour votre tranquillité d'esprit.</p>
               </div>
             </div>
           </section>
@@ -80,7 +105,7 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Featured Artisans */}
+          {/* Featured Artisans — from Backend */}
           <section>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
               <div>
@@ -95,38 +120,54 @@ export default function Home() {
               </button>
             </div>
 
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredArtisans.map((artisan) => (
-                <div key={artisan.id} className="bg-white rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden">
-                  <div className="h-48 overflow-hidden">
-                    <img
-                      src={artisan.image}
-                      alt={artisan.name}
-                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
-                    />
+            {loadingArtisans ? (
+              <div className="text-center py-12">
+                <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#869B7E] border-t-[#7F2020]"></div>
+                <p className="text-[#6f5d53]">Chargement des artisans...</p>
+              </div>
+            ) : featuredArtisans.length === 0 ? (
+              <div className="text-center py-12 bg-white/80 rounded-3xl">
+                <p className="text-[#6f5d53] text-lg">Aucun artisan disponible pour le moment.</p>
+                <p className="text-[#869B7E] mt-2">Inscrivez-vous comme artisan pour apparaître ici !</p>
+              </div>
+            ) : (
+              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                {featuredArtisans.map((artisan) => (
+                  <div key={artisan._id} className="bg-white rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden">
+                    <div className="h-48 overflow-hidden bg-gradient-to-br from-[#7F2020]/10 to-[#869B7E]/10 flex items-center justify-center">
+                      {artisan.image ? (
+                        <img
+                          src={artisan.image}
+                          alt={artisan.name}
+                          className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                        />
+                      ) : (
+                        <span className="text-6xl">🔧</span>
+                      )}
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <p className="text-xl font-bold text-[#7F2020]">{artisan.name}</p>
+                          <p className="text-[#869B7E] font-medium">{artisan.profession || artisan.category || 'Artisan'}</p>
+                        </div>
+                        <span className="bg-[#7F2020]/10 text-[#7F2020] px-3 py-1 rounded-full text-sm font-semibold">⭐ Top</span>
+                      </div>
+                      <div className="space-y-2 mb-6">
+                        <p className="text-[#869B7E]">Expérience : <span className="font-semibold">{artisan.experience || 'Non renseignée'}</span></p>
+                        <p className="text-[#869B7E]">Note : <span className="font-semibold text-[#7F2020]">{artisan.rating || 0}/5</span></p>
+                      </div>
+                      <button
+                        onClick={() => navigate(`/artisan/${artisan._id}`)}
+                        className="w-full bg-[#7F2020] hover:bg-[#7F2020]/90 text-white py-3 rounded-2xl font-semibold transition-all duration-300"
+                      >
+                        Consulter
+                      </button>
+                    </div>
                   </div>
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <div>
-                      <p className="text-xl font-bold text-[#7F2020]">{artisan.name}</p>
-                      <p className="text-[#869B7E] font-medium">{artisan.role}</p>
-                    </div>
-                    <span className="bg-[#7F2020]/10 text-[#7F2020] px-3 py-1 rounded-full text-sm font-semibold">⭐ Top</span>
-                    </div>
-                    <div className="space-y-2 mb-6">
-                      <p className="text-[#869B7E]">Expérience : <span className="font-semibold">{artisan.experience}</span></p>
-                      <p className="text-[#869B7E]">Note : <span className="font-semibold text-[#7F2020]">{artisan.rating}/5</span></p>
-                    </div>
-                    <button
-                      onClick={() => navigate('/browse-artisans')}
-                      className="w-full bg-[#7F2020] hover:bg-[#7F2020]/90 text-white py-3 rounded-2xl font-semibold transition-all duration-300"
-                    >
-                      Consulter
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </section>
         </div>
       </div>

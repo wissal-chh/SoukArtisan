@@ -1,9 +1,10 @@
 // API configuration
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api'
-const API_HOST = import.meta.env.VITE_API_HOST || 'http://localhost:3000'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
+const API_HOST = import.meta.env.VITE_API_HOST || ''
 
 const getToken = () => localStorage.getItem('authToken')
 
+// Centralized request helper — always sends auth token if available
 const request = async (path, options = {}) => {
   const token = getToken()
   const headers = {
@@ -28,7 +29,8 @@ const request = async (path, options = {}) => {
   return await response.json()
 }
 
-// Auth
+// ──────────────────────────── Auth ────────────────────────────
+
 export const registerUser = async (userData) => {
   return await request('/auth/register', {
     method: 'POST',
@@ -47,102 +49,69 @@ export const getCurrentUser = async () => {
   return await request('/auth/me')
 }
 
-// Artisans
-export const fetchArtisans = async () => {
-  const response = await fetch(`${API_BASE_URL}/artisans`)
-  if (!response.ok) throw new Error('Failed to fetch artisans')
-  return await response.json()
+// ──────────────────────────── Artisans ────────────────────────────
+
+export const fetchArtisans = async (params = {}) => {
+  const query = new URLSearchParams()
+  if (params.category) query.set('category', params.category)
+  if (params.search) query.set('search', params.search)
+  const queryString = query.toString()
+  return await request(`/artisans${queryString ? `?${queryString}` : ''}`)
 }
 
 export const fetchArtisanById = async (id) => {
-  const response = await fetch(`${API_BASE_URL}/artisans/${id}`)
-  if (!response.ok) throw new Error('Failed to fetch artisan')
-  return await response.json()
+  return await request(`/artisans/${id}`)
 }
 
 export const fetchArtisansByCategory = async (category) => {
-  const response = await fetch(`${API_BASE_URL}/artisans?category=${encodeURIComponent(category)}`)
-  if (!response.ok) throw new Error('Failed to fetch artisans by category')
-  return await response.json()
+  return await request(`/artisans?category=${encodeURIComponent(category)}`)
 }
 
-// Items
-export const getItems = async () => {
-  try {
-    const response = await fetch(`${API_BASE_URL}/items`)
-    if (!response.ok) throw new Error('Failed to fetch items')
-    return await response.json()
-  } catch (error) {
-    console.error('Error fetching items:', error)
-    throw error
-  }
+export const updateArtisanProfile = async (profileData) => {
+  return await request('/artisans/profile', {
+    method: 'PUT',
+    body: JSON.stringify(profileData)
+  })
+}
+
+// ──────────────────────────── Items ────────────────────────────
+
+export const getItems = async (params = {}) => {
+  const query = new URLSearchParams()
+  if (params.artisan) query.set('artisan', params.artisan)
+  if (params.category) query.set('category', params.category)
+  const queryString = query.toString()
+  return await request(`/items${queryString ? `?${queryString}` : ''}`)
 }
 
 export const getItem = async (id) => {
-  try {
-    const response = await fetch(`${API_BASE_URL}/items/${id}`)
-    if (!response.ok) throw new Error('Failed to fetch item')
-    return await response.json()
-  } catch (error) {
-    console.error('Error fetching item:', error)
-    throw error
-  }
+  return await request(`/items/${id}`)
 }
 
 export const createItem = async (itemData) => {
-  try {
-    const response = await fetch(`${API_BASE_URL}/items`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(itemData)
-    })
-    if (!response.ok) throw new Error('Failed to create item')
-    return await response.json()
-  } catch (error) {
-    console.error('Error creating item:', error)
-    throw error
-  }
+  return await request('/items', {
+    method: 'POST',
+    body: JSON.stringify(itemData)
+  })
 }
 
 export const updateItem = async (id, itemData) => {
-  try {
-    const response = await fetch(`${API_BASE_URL}/items/${id}`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(itemData)
-    })
-    if (!response.ok) throw new Error('Failed to update item')
-    return await response.json()
-  } catch (error) {
-    console.error('Error updating item:', error)
-    throw error
-  }
+  return await request(`/items/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(itemData)
+  })
 }
 
 export const deleteItem = async (id) => {
-  try {
-    const response = await fetch(`${API_BASE_URL}/items/${id}`, {
-      method: 'DELETE'
-    })
-    if (!response.ok) throw new Error('Failed to delete item')
-    return await response.json()
-  } catch (error) {
-    console.error('Error deleting item:', error)
-    throw error
-  }
+  return await request(`/items/${id}`, {
+    method: 'DELETE'
+  })
 }
 
+// ──────────────────────────── Connection Test ────────────────────────────
+
 export const testConnection = async () => {
-  try {
-    const response = await fetch(API_HOST)
-    if (!response.ok) throw new Error('Failed to connect to backend')
-    return await response.json()
-  } catch (error) {
-    console.error('Error connecting to backend:', error)
-    throw error
-  }
+  const response = await fetch(API_HOST || API_BASE_URL.replace('/api', ''))
+  if (!response.ok) throw new Error('Failed to connect to backend')
+  return await response.json()
 }

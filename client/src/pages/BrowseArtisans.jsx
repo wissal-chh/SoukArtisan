@@ -49,7 +49,7 @@ export default function BrowseArtisans() {
           <p className="mt-2 text-[#6f5d53]">Parcourez nos différentes catégories d'artisans</p>
         </div>
         <button
-          onClick={() => navigate('/client-dashboard')}
+          onClick={() => navigate('/')}
           className="rounded-2xl bg-[#f8f0eb] px-4 py-2 text-sm text-[#3e2d26] transition hover:bg-[#e8d4cd]"
         >
           ← Retour
@@ -67,12 +67,13 @@ export default function BrowseArtisans() {
       </div>
 
       {loading ? (
-        <div className="rounded-3xl border border-[#869B7E] bg-white/90 p-8 text-center shadow-2xl shadow-[#d9c7be]/40">
+        <div className="text-center py-12">
+          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#869B7E] border-t-[#7F2020]"></div>
           <p className="text-[#6f5d53]">Chargement des artisans...</p>
         </div>
       ) : error ? (
         <div className="rounded-3xl border border-[#869B7E] bg-white/90 p-8 text-center shadow-2xl shadow-[#d9c7be]/40">
-          <p className="text-rose-500">{error}</p>
+          <p className="text-rose-600">{error}</p>
         </div>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -86,7 +87,7 @@ export default function BrowseArtisans() {
               >
                 <div className="mb-4">
                   <div className="mb-3 text-5xl">{category.emoji}</div>
-                  <h3 className="text-2xl font-semibold text-white">{category.name}</h3>
+                  <h3 className="text-2xl font-semibold text-[#3e2d26]">{category.name}</h3>
                 </div>
                 <p className="text-sm text-[#6f5d53] mb-4">{category.description}</p>
 
@@ -94,17 +95,17 @@ export default function BrowseArtisans() {
                   <p className="text-sm font-semibold text-[#7F2020] mb-2">Services proposés:</p>
                   <ul className="space-y-1">
                     {category.services.slice(0, 2).map((service, index) => (
-                      <li key={index} className="text-xs text-slate-400">• {service}</li>
+                      <li key={index} className="text-xs text-[#8a7a6e]">• {service}</li>
                     ))}
                     {category.services.length > 2 && (
-                      <li className="text-xs text-slate-400">• +{category.services.length - 2} autres services</li>
+                      <li className="text-xs text-[#8a7a6e]">• +{category.services.length - 2} autres services</li>
                     )}
                   </ul>
                 </div>
 
                 {selectedCategory === category.id && (
-                  <div className="mt-6 border-t border-slate-700 pt-4">
-                    <p className="font-semibold text-white mb-3">Artisans disponibles:</p>
+                  <div className="mt-6 border-t border-[#869B7E]/30 pt-4">
+                    <p className="font-semibold text-[#3e2d26] mb-3">Artisans disponibles:</p>
                     {categoryArtisans.length === 0 ? (
                       <p className="text-sm text-[#6f5d53]">Aucun artisan disponible pour cette catégorie.</p>
                     ) : (
@@ -120,12 +121,12 @@ export default function BrowseArtisans() {
                           >
                             <div className="flex items-center justify-between">
                               <div>
-                                <p className="font-semibold text-white text-sm">{artisan.name}</p>
-                                <p className="text-xs text-slate-400">{artisan.experience || 'Expérience non renseignée'}</p>
+                                <p className="font-semibold text-[#3e2d26] text-sm">{artisan.name}</p>
+                                <p className="text-xs text-[#6f5d53]">{artisan.experience || 'Expérience non renseignée'}</p>
                               </div>
                               <div className="text-right">
-                                <p className="text-yellow-400 text-sm">⭐ {artisan.rating || 0}</p>
-                                <p className="text-xs text-slate-400">{artisan.projects || 0} projets</p>
+                                <p className="text-[#7F2020] text-sm">⭐ {artisan.rating || 0}</p>
+                                <p className="text-xs text-[#6f5d53]">{artisan.projects || 0} projets</p>
                               </div>
                             </div>
                           </div>

@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import Layout from './components/Layout'
+import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import Home from './pages/Home'
 import ClientDashboard from './pages/ClientDashboard'
@@ -17,11 +18,25 @@ function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/client-dashboard" element={<ClientDashboard />} />
-            <Route path="/artisan-dashboard" element={<ArtisanDashboard />} />
-            <Route path="/artisan/:id" element={<ArtisanProfile />} />
             <Route path="/browse-artisans" element={<BrowseArtisans />} />
+            <Route path="/artisan/:id" element={<ArtisanProfile />} />
             <Route path="/category/:id" element={<CategoryView />} />
+            <Route
+              path="/client-dashboard"
+              element={
+                <ProtectedRoute allowedRoles={['client']}>
+                  <ClientDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/artisan-dashboard"
+              element={
+                <ProtectedRoute allowedRoles={['artisan']}>
+                  <ArtisanDashboard />
+                </ProtectedRoute>
+              }
+            />
           </Route>
         </Routes>
       </Router>

@@ -17,8 +17,8 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="mb-4 text-lg font-semibold text-white">Liens rapides</h3>
-            <ul className="space-y-2 text-sm text-slate-400">
+            <h3 className="mb-4 text-lg font-semibold text-[#7F2020]">Liens rapides</h3>
+            <ul className="space-y-2 text-sm text-[#6f5d53]">
               <li>
                 <button
                   onClick={() => navigate('/client-dashboard')}
@@ -44,7 +44,7 @@ export default function Footer() {
                 </button>
               </li>
               <li>
-                <a href="#" className="transition hover:text-cyan-400">
+                <a href="#" className="transition hover:text-[#7F2020]">
                   À propos
                 </a>
               </li>
@@ -53,8 +53,8 @@ export default function Footer() {
 
           {/* Categories */}
           <div>
-            <h3 className="mb-4 text-lg font-semibold text-white">Catégories</h3>
-            <ul className="space-y-2 text-sm text-slate-400">
+            <h3 className="mb-4 text-lg font-semibold text-[#7F2020]">Catégories</h3>
+            <ul className="space-y-2 text-sm text-[#6f5d53]">
               <li>Plombiers 🚰</li>
               <li>Électriciens 💡</li>
               <li>Menuisiers 🪵</li>
@@ -66,8 +66,8 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="mb-4 text-lg font-semibold text-white">Contact</h3>
-            <ul className="space-y-2 text-sm text-slate-400">
+            <h3 className="mb-4 text-lg font-semibold text-[#7F2020]">Contact</h3>
+            <ul className="space-y-2 text-sm text-[#6f5d53]">
               <li>
                 📧{' '}
                 <a href="mailto:support@plateforme-artisanale.fr" className="transition hover:text-[#7F2020]">
@@ -101,10 +101,10 @@ export default function Footer() {
               <a href="#" className="transition hover:text-[#7F2020]">
                 Conditions d'utilisation
               </a>
-              <a href="#" className="transition hover:text-cyan-400">
+              <a href="#" className="transition hover:text-[#7F2020]">
                 Politique de confidentialité
               </a>
-              <a href="#" className="transition hover:text-cyan-400">
+              <a href="#" className="transition hover:text-[#7F2020]">
                 CGU
               </a>
             </div>

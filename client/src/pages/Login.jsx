@@ -24,6 +24,7 @@ export default function Login() {
     event.preventDefault()
     setMessage('')
     setError('')
+    setLoading(true)
 
     try {
       if (authMode === 'register') {
@@ -42,8 +43,10 @@ export default function Login() {
         }, 500)
       }
     } catch (err) {
-      setError(err.message || 'Erreur lors de l’authentification')    } finally {
-      setLoading(false)    }
+      setError(err.message || "Erreur lors de l'authentification")
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -52,10 +55,10 @@ export default function Login() {
         <main className="rounded-3xl border border-[#869B7E] bg-white/90 p-8 shadow-2xl shadow-[#d9c7be]/40">
           <div className="mb-8">
             <p className="text-sm uppercase tracking-[0.3em] text-[#7F2020]/80">Plateforme artisanale</p>
-            <h1 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">
+            <h1 className="mt-4 text-4xl font-semibold text-[#3e2d26] sm:text-5xl">
               {authMode === 'register' ? 'Crée ton compte artisan ou client' : 'Connecte-toi à ton espace'}
             </h1>
-            <p className="mt-4 max-w-2xl text-slate-300">
+            <p className="mt-4 max-w-2xl text-[#6f5d53]">
               {authMode === 'register'
                 ? 'Inscris-toi pour accéder aux fonctionnalités du portail artisan.'
                 : 'Connecte-toi pour retrouver tes artisans, gérer tes demandes ou suivre tes services.'}
@@ -66,7 +69,7 @@ export default function Login() {
             {userTypes.map((type) => (
               <article key={type.value} className="rounded-3xl border border-[#869B7E] bg-[#f8f0eb] p-6 transition hover:-translate-y-1 hover:border-[#869B7E]/40 hover:bg-[#f3e8e3]">
                 <p className="text-sm uppercase tracking-[0.3em] text-[#7F2020]/80">{type.label}</p>
-                <p className="mt-4 text-sm text-slate-300">{type.description}</p>
+                <p className="mt-4 text-sm text-[#6f5d53]">{type.description}</p>
               </article>
             ))}
           </div>
@@ -85,12 +88,12 @@ export default function Login() {
         <aside className="rounded-3xl border border-[#869B7E] bg-[#f8f0eb] p-8 shadow-2xl shadow-[#d9c7be]/40">
           <div className="mb-6 rounded-3xl bg-white p-6 text-center shadow-lg shadow-[#d9c7be]/30">
             <p className="text-sm uppercase tracking-[0.3em] text-[#7F2020]/80">{authMode === 'register' ? 'Inscription' : 'Connexion'}</p>
-            <h2 className="mt-3 text-2xl font-semibold text-white">Choisis ton profil</h2>
+            <h2 className="mt-3 text-2xl font-semibold text-[#3e2d26]">Choisis ton profil</h2>
           </div>
 
           <form className="space-y-5" onSubmit={handleSubmit}>
             {authMode === 'register' && (
-              <label className="block text-sm text-slate-300">
+              <label className="block text-sm text-[#6f5d53]">
                 Nom complet
                 <input
                   type="text"
@@ -116,13 +119,13 @@ export default function Login() {
                       onChange={() => setRole(type.value)}
                       className="h-4 w-4 accent-[#7F2020]"
                     />
-                    <span className="text-sm text-slate-200">{type.label}</span>
+                    <span className="text-sm text-[#3e2d26]">{type.label}</span>
                   </label>
                 ))}
               </div>
             </fieldset>
 
-            <label className="block text-sm text-slate-300">
+            <label className="block text-sm text-[#6f5d53]">
               Email
               <input
                 type="email"
@@ -134,7 +137,7 @@ export default function Login() {
               />
             </label>
 
-            <label className="block text-sm text-slate-300">
+            <label className="block text-sm text-[#6f5d53]">
               Mot de passe
               <input
                 type="password"
@@ -160,18 +163,17 @@ export default function Login() {
             onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
             className="mt-4 w-full rounded-2xl border border-[#869B7E] bg-white px-4 py-3 text-sm font-semibold text-[#3e2d26] transition hover:border-[#869B7E]/40 hover:text-[#7F2020]"
           >
-            {authMode === 'login' ? 'Je n’ai pas de compte' : 'J’ai déjà un compte'}
+            {authMode === 'login' ? "Je n'ai pas de compte" : "J'ai déjà un compte"}
           </button>
 
           {message && (
-            <p className="mt-5 rounded-2xl bg-[#7F2020]/10 px-4 py-3 text-sm text-[#7F2020]">{message}</p>
+            <p className="mt-5 rounded-2xl bg-[#869B7E]/15 px-4 py-3 text-sm text-[#3e6b3e]">{message}</p>
           )}
           {error && (
-            <p className="mt-5 rounded-2xl bg-rose-500/10 px-4 py-3 text-sm text-rose-200">{error}</p>
+            <p className="mt-5 rounded-2xl bg-rose-500/10 px-4 py-3 text-sm text-rose-600">{error}</p>
           )}
         </aside>
       </div>
     </div>
   )
 }
-
