@@ -1,0 +1,53 @@
+:root {
+  --artisan-primary: #7F2020;
+  --artisan-secondary: #869B7E;
+  --artisan-surface: #f3e8e3;
+  --artisan-surface-strong: #e8d5ce;
+  --artisan-text: #3e2d26;
+  --artisan-muted: #6f5d53;
+}
+
+body {
+  background-color: var(--artisan-surface);
+  color: var(--artisan-text);
+}
+
+.bg-artisan-surface {
+  background-color: var(--artisan-surface);
+}
+
+.bg-artisan-surface-strong {
+  background-color: var(--artisan-surface-strong);
+}
+
+.text-artisan-primary {
+  color: var(--artisan-primary);
+}
+
+.text-artisan-secondary {
+  color: var(--artisan-secondary);
+}
+
+.border-artisan-secondary {
+  border-color: var(--artisan-secondary);
+}
+
+.border-artisan-primary {
+  border-color: var(--artisan-primary);
+}
+
+.bg-artisan-primary {
+  background-color: var(--artisan-primary);
+}
+
+.bg-artisan-secondary {
+  background-color: var(--artisan-secondary);
+}
+
+.hover\:bg-artisan-primary:hover {
+  background-color: var(--artisan-primary);
+}
+
+.hover\:text-artisan-primary:hover {
+  color: var(--artisan-primary);
+}
